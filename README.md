@@ -21,3 +21,9 @@ Then, go into `test` folder and run:
 ```shell
 go test -v -timeout 30m
 ```
+
+## References
+
+- https://docs.aws.amazon.com/eks/latest/userguide/create-node-pool.html
+- https://karpenter.sh/docs/
+- https://karpenter.sh/docs/reference/instance-types/
