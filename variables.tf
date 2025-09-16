@@ -24,6 +24,24 @@ variable "instance_categories" {
   description = "Set of instance categories to use for the node pool. If null, no instance category constraint will be applied."
 }
 
+variable "instance_families" {
+  type        = set(string)
+  default     = null
+  description = "Set of instance families to use for the node pool. If null, no instance family constraint will be applied."
+}
+
+variable "instance_generations" {
+  type        = set(string)
+  default     = null
+  description = "Set of instance generations to use for the node pool. If null, no instance generation constraint will be applied."
+}
+
+variable "instance_types" {
+  type        = set(string)
+  default     = null
+  description = "Set of instance types to use for the node pool. If null, no instance type constraint will be applied."
+}
+
 variable "instance_cpus" {
   type        = set(string)
   default     = null
@@ -45,6 +63,24 @@ variable "instance_architectures" {
   validation {
     condition     = length(var.instance_architectures) > 0
     error_message = "At least one architecture must be specified."
+  }
+}
+
+variable "capacity_types" {
+  type        = set(string)
+  default     = ["on-demand", "spot"]
+  description = "Set of capacity types to support"
+
+  validation {
+    condition = alltrue([
+      for type in var.capacity_types : contains(["on-demand", "spot"], type)
+    ])
+    error_message = "Capacity types must only contain 'on-demand' and/or 'spot'."
+  }
+
+  validation {
+    condition     = length(var.capacity_types) > 0
+    error_message = "At least one capacity type must be specified."
   }
 }
 
